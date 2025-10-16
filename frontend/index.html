@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HealthCert - Patient Intake Form</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="form-container">
+        <header class="form-header">
+            <div class="logo">HC</div>
+            <h1>Patient Intake Form</h1>
+            <p>Please provide your details for preliminary triage.</p>
+        </header>
+        <form id="symptom-form" novalidate>
+            <fieldset>
+                <legend>Patient Demographics</legend>
+                <label for="name">Full Name:</label>
+                <input type="text" id="name" name="name" required placeholder="e.g., John Doe">
+
+                <label for="dob">Date of Birth:</label>
+                <input type="date" id="dob" name="dob" required>
+
+                <label>Gender:</label>
+                <div class="radio-group">
+                    <div><input type="radio" id="male" name="gender" value="Male" required><label for="male">Male</label></div>
+                    <div><input type="radio" id="female" name="gender" value="Female"><label for="female">Female</label></div>
+                    <div><input type="radio" id="other" name="gender" value="Other"><label for="other">Other</label></div>
+                </div>
+
+                <label for="contact">Email or Phone:</label>
+                <input type="text" id="contact" name="contact" required placeholder="e.g., name@email.com or (555) 123-4567">
+            </fieldset>
+            
+            <fieldset>
+                <legend>Address Details</legend>
+                <label for="address-line1">Street Address:</label>
+                <input type="text" id="address-line1" name="address_line1" required placeholder="House No. & Street Name">
+
+                <div class="address-grid">
+                    <div>
+                        <label for="city">City:</label>
+                        <input type="text" id="city" name="city" required placeholder="e.g., Mumbai">
+                    </div>
+                    <div>
+                        <label for="pincode">Pincode:</label>
+                        <input type="text" id="pincode" name="pincode" required pattern="\d{6}" placeholder="e.g., 400001">
+                    </div>
+                </div>
+            </fieldset>
+
+            <fieldset>
+                <legend>Reported Symptoms</legend>
+                <label>Check all that apply (at least one required):</label>
+                <div class="checkbox-group">
+                    <div><input type="checkbox" id="fever" name="symptoms" value="fever"><label for="fever">Fever</label></div>
+                    <div><input type="checkbox" id="cough" name="symptoms" value="cough"><label for="cough">Cough</label></div>
+                    <div><input type="checkbox" id="headache" name="symptoms" value="headache"><label for="headache">Headache</label></div>
+                    <div><input type="checkbox" id="sore-throat" name="symptoms" value="sore-throat"><label for="sore-throat">Sore Throat</label></div>
+                    <div><input type="checkbox" id="fatigue" name="symptoms" value="fatigue"><label for="fatigue">Fatigue</label></div>
+                    <div><input type="checkbox" id="nausea" name="symptoms" value="nausea"><label for="nausea">Nausea</label></div>
+                    <div><input type="checkbox" id="body-aches" name="symptoms" value="body-aches"><label for="body-aches">Body Aches</label></div>
+                    <div><input type="checkbox" id="chills" name="symptoms" value="chills"><label for="chills">Chills</label></div>
+                    <div class="high-priority-symptom"><input type="checkbox" id="breathing-difficulty" name="symptoms" value="breathing-difficulty"><label for="breathing-difficulty">Breathing Difficulty</label></div>
+                </div>
+            </fieldset>
+
+            <fieldset>
+                <legend>Medical History</legend>
+                <label for="allergies">Known Allergies:</label>
+                <input type="text" id="allergies" name="allergies" placeholder="e.g., Penicillin, Peanuts. If none, type 'None'.">
+
+                <label>Check any pre-existing conditions:</label>
+                <div class="checkbox-group">
+                    <div><input type="checkbox" id="diabetes" name="medical_history_checklist" value="Diabetes"><label for="diabetes">Diabetes</label></div>
+                    <div><input type="checkbox" id="hypertension" name="medical_history_checklist" value="Hypertension"><label for="hypertension">Hypertension</label></div>
+                    <div><input type="checkbox" id="asthma" name="medical_history_checklist" value="Asthma"><label for="asthma">Asthma</label></div>
+                    <div><input type="checkbox" id="heart-disease" name="medical_history_checklist" value="Heart Disease"><label for="heart-disease">Heart Disease</label></div>
+                </div>
+
+                <label for="history">Additional Notes (Optional):</label>
+                <textarea id="history" name="history" rows="3" placeholder="List any other relevant medical history..."></textarea>
+            </fieldset>
+
+            <div class="consent-box">
+                <input type="checkbox" id="consent" name="consent" required>
+                <label for="consent">I consent to the secure collection and storage of my health information for triage purposes.</label>
+            </div>
+            
+            <div id="form-error" class="error-message" style="display: none;"></div>
+            
+            <button type="submit" id="submit-btn">Generate Triage Report</button>
+        </form>
+        <div id="response-message"></div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

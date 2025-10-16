@@ -1,0 +1,19 @@
+# Python
+venv/
+__pycache__/
+*.pyc
+
+# Local generated files
+backend/generated_reports/
+backend/src/patient_log.json
+backend/src/patient_id_counter.txt
+backend/src/temp_files/
+
+# IDE / Editor folders
+.vscode/
+.idea/
+
+# Terraform state files
+terraform.tfstate
+terraform.tfstate.backup
+.terraform/

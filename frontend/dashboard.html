@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HealthCert - Triage Command Center</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="dashboard.style.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <header class="dashboard-header">
+             <div class="header-main">
+                <h1>Triage Command Center</h1>
+                <div class="search-bar">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="search" id="search-input" placeholder="Search patients...">
+                </div>
+            </div>
+            <div class="dashboard-stats">
+                <div class="stat-item"><div class="stat-value" id="stat-total">0</div><div class="stat-label">Total Patients Today</div></div>
+                <div class="stat-item high-priority"><div class="stat-value" id="stat-high">0</div><div class="stat-label">High Priority Waiting</div></div>
+                <div class="stat-item review-status"><div class="stat-value" id="stat-review">0</div><div class="stat-label">My Active Patients</div></div>
+                <div class="live-clock" id="live-clock"></div>
+            </div>
+        </header>
+
+        <div class="dashboard-grid">
+            <main class="patient-list-panel">
+                <div class="active-patients-section">
+                    <h3><i class="fa-solid fa-user-doctor"></i> My Active Patients</h3>
+                    <div id="active-patients-list" class="active-list-container">
+                        </div>
+                </div>
+
+                <div class="panel-header">
+                    <div class="tabs">
+                        <button class="tab active" data-status="Waiting">Waiting Queue</button>
+                        <button class="tab" data-status="Completed">Completed Log</button>
+                    </div>
+                </div>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Priority</th>
+                                <th>Patient Name</th>
+                                <th>Patient ID</th>
+                                <th>Time</th>
+                            </tr>
+                        </thead>
+                        <tbody id="patient-queue-table"></tbody>
+                    </table>
+                </div>
+            </main>
+
+            <aside class="patient-detail-panel" id="detail-panel">
+                <div id="detail-placeholder" class="placeholder">
+                    <i class="fa-solid fa-inbox"></i>
+                    <p>Select a patient to begin review</p>
+                </div>
+                <div id="detail-content" class="content" style="display: none;"></div>
+            </aside>
+        </div>
+    </div>
+    <script src="dashboard.script.js"></script>
+</body>
+</html>

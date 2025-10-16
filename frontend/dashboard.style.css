@@ -1,0 +1,190 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap');
+
+:root {
+    --color-background: #f8f9fa;
+    --color-surface: #ffffff;
+    --color-primary: #0d6efd;
+    --color-border: #dee2e6;
+    --color-text-primary: #212529;
+    --color-text-secondary: #6c757d;
+    --priority-high: #dc3545;
+    --priority-medium: #ffc107;
+    --priority-low: #198754;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--color-background);
+    color: var(--color-text-primary);
+    margin: 0;
+    padding: 25px;
+}
+
+.dashboard-container {
+    max-width: 1600px;
+    margin: 0 auto;
+}
+
+/* --- Header & Stats --- */
+.dashboard-header { margin-bottom: 25px; }
+.header-main {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+h1 { font-size: 24px; margin: 0; }
+.search-bar { position: relative; width: 300px; }
+.search-bar i {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--color-text-secondary);
+}
+#search-input {
+    width: 100%;
+    padding: 10px 15px 10px 40px;
+    border: 1px solid var(--color-border);
+    border-radius: 6px;
+    font-size: 14px;
+}
+.dashboard-stats {
+    display: flex;
+    gap: 20px;
+    align-items: stretch;
+    background: var(--color-surface);
+    padding: 15px 20px;
+    border-radius: 8px;
+    border: 1px solid var(--color-border);
+}
+.stat-item {
+    padding-right: 20px;
+    border-right: 1px solid var(--color-border);
+}
+.stat-item.high-priority .stat-value { color: var(--priority-high); }
+.stat-item.review-status .stat-value { color: var(--color-primary); }
+.stat-value { font-size: 22px; font-weight: 700; }
+.stat-label { font-size: 12px; color: var(--color-text-secondary); }
+.live-clock {
+    margin-left: auto;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--color-primary);
+    align-self: center;
+}
+
+/* --- Main Grid Layout --- */
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    gap: 25px;
+    align-items: flex-start;
+}
+.patient-list-panel, .patient-detail-panel {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    height: 75vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* --- Left Panel: Patient List --- */
+.panel-header, .active-patients-section { padding: 15px; }
+.active-patients-section h3, .tabs { margin: 0; }
+.active-patients-section h3 {
+    font-size: 16px;
+    color: var(--color-text-primary);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.active-patients-section { border-bottom: 1px solid var(--color-border); }
+.active-list-container {
+    display: flex;
+    gap: 10px;
+    overflow-x: auto;
+    padding: 10px 0;
+    min-height: 95px;
+}
+.active-patient-card {
+    flex-shrink: 0;
+    width: 220px;
+    border: 1px solid var(--color-border);
+    border-radius: 6px;
+    padding: 10px;
+    cursor: pointer;
+    transition: background-color 0.2s, border-color 0.2s;
+    background-color: #f8f9fa;
+}
+.active-patient-card:hover { background-color: #e9ecef; }
+.active-patient-card.selected {
+    border-color: var(--color-primary);
+    background-color: #cfe2ff;
+}
+.active-card-name { font-weight: 700; font-size: 14px; }
+.active-card-id { font-size: 12px; color: var(--color-text-secondary); }
+.active-card-priority {
+    margin-top: 5px;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 4px;
+    display: inline-block;
+}
+
+/* Table & Tabs */
+.panel-header { border-bottom: 1px solid var(--color-border); }
+.tabs { display: flex; gap: 10px; }
+.tab {
+    padding: 8px 16px; border: none; background: transparent; border-radius: 6px;
+    font-weight: 500; cursor: pointer; transition: background-color 0.2s, color 0.2s;
+}
+.tab:hover { background-color: #e9ecef; }
+.tab.active { background-color: var(--color-primary); color: white; }
+.table-container { overflow-y: auto; flex-grow: 1; }
+table { width: 100%; border-collapse: collapse; }
+thead { position: sticky; top: 0; z-index: 10; }
+thead th {
+    background-color: #f8f9fa; text-align: left; padding: 12px 15px;
+    font-size: 12px; text-transform: uppercase; color: var(--color-text-secondary);
+    border-bottom: 1px solid var(--color-border);
+}
+tbody tr { cursor: pointer; border-bottom: 1px solid var(--color-border); }
+tbody tr:hover { background-color: #f1f3f5; }
+tbody tr.selected { background-color: #cfe2ff; }
+tbody td { padding: 12px 15px; font-size: 14px; vertical-align: middle; }
+.priority-tag {
+    display: inline-block; padding: 4px 10px; border-radius: 12px; color: white;
+    font-weight: 700; font-size: 11px; text-transform: uppercase;
+}
+.priority-high { background-color: var(--priority-high); }
+.priority-medium { background-color: var(--priority-medium); color: var(--color-text-primary); }
+.priority-low { background-color: var(--priority-low); }
+
+/* --- Right Panel: Details --- */
+.patient-detail-panel { padding: 20px; overflow-y: auto; }
+.placeholder { text-align: center; color: var(--color-text-secondary); padding-top: 100px; }
+.placeholder i { font-size: 48px; margin-bottom: 15px; }
+.detail-header h2 { margin: 0; font-size: 20px; }
+.detail-header p { margin: 5px 0 15px 0; color: var(--color-text-secondary); font-size: 14px; }
+.detail-section { margin-bottom: 20px; }
+.detail-section h3 {
+    font-size: 14px; text-transform: uppercase; color: var(--color-text-secondary);
+    margin: 0 0 10px 0; padding-bottom: 5px; border-bottom: 1px solid var(--color-border);
+}
+.detail-info { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; font-size: 14px; }
+.detail-info dt { font-weight: 700; }
+.detail-actions { display: flex; flex-direction: column; gap: 10px; margin-top: 20px; }
+.action-btn {
+    flex-grow: 1; padding: 10px; border: 1px solid var(--color-border);
+    background-color: #f8f9fa; border-radius: 6px; color: var(--color-text-primary);
+    cursor: pointer; font-size: 14px; text-align: center;
+    transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+    text-decoration: none; font-weight: 500;
+}
+.action-btn i { margin-right: 8px; }
+.action-btn:hover { border-color: #b0b0b0; background-color: #f1f3f5; }
+.action-btn.btn-view { border-color: var(--color-primary); color: var(--color-primary); }
+.action-btn.btn-view:hover { background-color: var(--color-primary); color: white; }
